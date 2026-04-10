@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-[#030303] text-white;
+  }
+
+  * {
+    @apply transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#3b82f6] via-blue-400 to-blue-600 bg-clip-text text-transparent;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-2 ring-[#3b82f6] ring-offset-2 ring-offset-[#030303];
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/5;
+  }
+}
