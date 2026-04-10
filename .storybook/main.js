@@ -5,9 +5,9 @@ export const config = {
     '@storybook/addon-interactions',
     '@storybook/addon-a11y'
   ],
-  framework: '@storybook/svelte',
-  core: {
-    builder: '@storybook/builder-webpack5'
+  framework: {
+    name: '@storybook/svelte',
+    options: {}
   }
 }
 

@@ -22,22 +22,34 @@
   }
 
   $: clickableClass = clickable ? 'hover:border-tesla-accent cursor-pointer' : ''
-  $: element = href ? 'a' : 'div'
 </script>
 
-<svelte:component
-  this={element}
-  {href}
-  class="
-    rounded-lg
-    transition-all duration-normal
-    {variantClasses[variant]}
-    {paddingClasses[padding]}
-    {clickableClass}
-  "
->
-  <slot />
-</svelte:component>
+{#if href}
+  <a
+    {href}
+    class="
+      rounded-lg
+      transition-all duration-normal
+      {variantClasses[variant]}
+      {paddingClasses[padding]}
+      {clickableClass}
+    "
+  >
+    <slot />
+  </a>
+{:else}
+  <div
+    class="
+      rounded-lg
+      transition-all duration-normal
+      {variantClasses[variant]}
+      {paddingClasses[padding]}
+      {clickableClass}
+    "
+  >
+    <slot />
+  </div>
+{/if}
 
 <style>
   :global([href]) {
